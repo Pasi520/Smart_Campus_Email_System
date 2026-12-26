@@ -1,4 +1,5 @@
 const { createEmailAccounts, getEmailAccount } = require('../services/emailAccountService');
+const {updateEmailAccountStatus: updateEmailAccountStatusService} = require('../services/emailAccountService');
 
 const createEmailAccount = async (req, res) => {
     try {
@@ -66,7 +67,55 @@ const findEmailAccount = async (req,res) =>{
     }
 };
 
+// update email account status
+const changeEmailAccountStatus = async (req, res) => {
+    try {
+        const { studentNo } = req.params;
+        const { account_status } = req.body;
+
+        if (!account_status) {
+            return res.status(400).json({
+                success: false,
+                message: 'Account status is required'
+            });
+        }
+
+        const emailAccount = await updateEmailAccountStatusService(
+            studentNo,
+            account_status
+        );
+
+        res.status(200).json({
+            success: true,
+            message: 'Email account status updated successfully',
+            emailAccount
+        });
+
+    } catch (error) {
+        console.error('Status update error:', error);
+
+        if (error.message === 'Email account not found') {
+            return res.status(404).json({
+                success: false,
+                message: 'Email account not found'
+            });
+        }
+
+        if (error.message === 'Invalid account status') {
+            return res.status(400).json({
+                success: false,
+                message: 'Invalid account status'
+            });
+        }
+
+        res.status(500).json({
+            success: false,
+            message: 'Failed to update email account status'
+        });
+    }
+};
 module.exports = {
     createEmailAccount,
-    findEmailAccount
-};
+    findEmailAccount,
+    changeEmailAccountStatus
+}; 

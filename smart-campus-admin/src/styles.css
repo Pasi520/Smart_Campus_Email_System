@@ -1,0 +1,28 @@
+:root{--navy:#0b2a5b;--blue:#1d5fd1;--pale:#eef4fd;--line:#d5e2f5;--text:#172540}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:var(--pale);color:var(--text)}
+.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+aside{background:var(--navy);color:#fff;padding:24px 14px}
+aside h2{margin:0 10px 24px}aside small{display:block;font-size:13px;font-weight:400;opacity:.75}
+nav{display:grid;gap:4px}
+nav a{color:#dbe7ff;text-decoration:none;padding:10px 12px;border-radius:6px;white-space:nowrap}
+nav a:hover{background:#ffffff18}nav a.active{background:#fff;color:var(--navy);font-weight:600}
+main{padding:32px;max-width:1100px}
+header{display:flex;justify-content:space-between;align-items:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.card,section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px;margin:16px 0}
+.card{margin:0;border-top:4px solid var(--blue)}.card strong{display:block;font-size:40px;color:var(--navy)}
+input,select,button{font:inherit;padding:10px 14px;border-radius:6px;border:1px solid var(--line)}
+input,select{background:#fff;min-width:0;width:320px;max-width:100%}
+button{background:var(--blue);border-color:var(--blue);color:#fff;cursor:pointer}
+button.ghost{background:#fff;color:var(--blue)}button.danger{background:#b42318;border-color:#b42318}
+button:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid #82aaff;outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.close{float:right}
+.scroll,pre{overflow-x:auto}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}dt{font-size:13px;color:#566a8f}dd{margin:2px 0 0;overflow-wrap:anywhere}
+.alert{padding:12px 16px;border-radius:6px;background:#fdecea;color:#8c1d13}.alert.success{background:#e6f4ea;color:#14612d}
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;background:var(--line);font-size:13px;text-transform:capitalize}
+.badge.active{background:#d5f0dd}.badge.suspended{background:#ffe8b3}.badge.deactivated{background:#f9d2ce}
+@media(max-width:720px){.app{grid-template-columns:minmax(0,1fr);align-content:start}aside{padding:14px}aside h2{margin-bottom:10px}nav{display:flex;overflow-x:auto}main{padding:16px}}
